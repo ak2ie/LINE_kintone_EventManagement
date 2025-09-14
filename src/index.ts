@@ -36,9 +36,73 @@ app.post(
     await client.replyMessage({
       replyToken: req.body.events[0].replyToken,
       messages: [
+        // Flex Messageを送信
         {
-          type: "text",
-          text: message.text, // オウム返し
+          type: "flex",
+          altText: "this is a flex message",
+          contents: {
+            type: "carousel",
+            contents: [
+              {
+                type: "bubble",
+                body: {
+                  type: "box",
+                  layout: "horizontal",
+                  contents: [
+                    {
+                      type: "text",
+                      text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+                      wrap: true,
+                    },
+                  ],
+                },
+                footer: {
+                  type: "box",
+                  layout: "horizontal",
+                  contents: [
+                    {
+                      type: "button",
+                      style: "primary",
+                      action: {
+                        type: "uri",
+                        label: "Go",
+                        uri: "https://example.com",
+                      },
+                    },
+                  ],
+                },
+              },
+              {
+                type: "bubble",
+                body: {
+                  type: "box",
+                  layout: "horizontal",
+                  contents: [
+                    {
+                      type: "text",
+                      text: "Hello, World!",
+                      wrap: true,
+                    },
+                  ],
+                },
+                footer: {
+                  type: "box",
+                  layout: "horizontal",
+                  contents: [
+                    {
+                      type: "button",
+                      style: "primary",
+                      action: {
+                        type: "uri",
+                        label: "Go",
+                        uri: "https://example.com",
+                      },
+                    },
+                  ],
+                },
+              },
+            ],
+          },
         },
       ],
     });
